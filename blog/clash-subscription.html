@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clash 订阅怎么用？导入、分流、规则一次说清 - 猫猫云加速器</title>
+  <meta name="description" content="从订阅链接导入、配置文件结构、规则分流优先级，到常见报错（timeout、unsupported proxy type、规则不生效）的定位方法，一篇讲完 Clash 的正确用法。">
+  <meta name="keywords" content="猫猫云加速器,游戏加速器,网络加速器,Clash机场,专线加速,低延迟加速器,主机加速">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="猫猫云加速器">
+  <meta name="theme-color" content="#07080f">
+  <link rel="canonical" href="https://maomaoyunjiasuqi.com.cn/blog/clash-subscription.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://maomaoyunjiasuqi.com.cn/blog/clash-subscription.html">
+  <link rel="alternate" hreflang="x-default" href="https://maomaoyunjiasuqi.com.cn/blog/clash-subscription.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="猫猫云加速器">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Clash 订阅怎么用？导入、分流、规则一次说清 - 猫猫云加速器">
+  <meta property="og:description" content="从订阅链接导入、配置文件结构、规则分流优先级，到常见报错（timeout、unsupported proxy type、规则不生效）的定位方法，一篇讲完 Clash 的正确用法。">
+  <meta property="og:url" content="https://maomaoyunjiasuqi.com.cn/blog/clash-subscription.html">
+  <meta property="og:image" content="https://maomaoyunjiasuqi.com.cn/assets/img/blog-clash.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clash 订阅怎么用？导入、分流、规则一次说清 - 猫猫云加速器">
+  <meta name="twitter:description" content="从订阅链接导入、配置文件结构、规则分流优先级，到常见报错（timeout、unsupported proxy type、规则不生效）的定位方法，一篇讲完 Clash 的正确用法。">
+  <meta name="twitter:image" content="https://maomaoyunjiasuqi.com.cn/assets/img/blog-clash.png">
+
+  <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" as="image" href="../assets/img/hero-1200.png" fetchpriority="high">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="dns-prefetch" href="//free.picui.cn">
+  <link rel="preconnect" href="https://free.picui.cn" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Clash 订阅怎么用？导入、分流、规则一次说清",
+        "description": "从订阅链接导入、配置文件结构、规则分流优先级，到常见报错（timeout、unsupported proxy type、规则不生效）的定位方法，一篇讲完 Clash 的正确用法。",
+        "image": "https://maomaoyunjiasuqi.com.cn/assets/img/blog-clash.png",
+        "datePublished": "2026-10-28",
+        "dateModified": "2026-10-28",
+        "inLanguage": "zh-CN",
+        "author": { "@type": "Organization", "name": "猫猫云加速器技术团队" },
+        "publisher": { "@type": "Organization", "name": "猫猫云加速器", "logo": { "@type": "ImageObject", "url": "https://maomaoyunjiasuqi.com.cn/assets/img/icon-512.png" } },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://maomaoyunjiasuqi.com.cn/blog/clash-subscription.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://maomaoyunjiasuqi.com.cn/" },
+          { "@type": "ListItem", "position": 2, "name": "使用教程", "item": "https://maomaoyunjiasuqi.com.cn/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Clash 订阅怎么用？导入、分流、规则一次说清" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>双十一返场</strong>：Clash 机场年付 5 折，IEPL 专线 12ms 起，新用户送 3 天试用
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon-192.png" alt="猫猫云加速器 Logo" width="34" height="34">
+        <span>猫猫云加速器<span class="brand-sub">MaoMaoYun · Cloud</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../features.html">功能特性</a></li>
+          <li><a href="../nodes.html">线路节点</a></li>
+          <li><a href="../pricing.html">套餐价格</a></li>
+          <li><a href="../download/">下载客户端</a></li>
+          <li><a href="../blog/" aria-current="page">使用教程</a></li>
+          <li><a href="../faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="container breadcrumb" aria-label="面包屑"><ol><li><a href="../index.html">首页</a></li><li><a href="index.html">使用教程</a></li><li>进阶</li></ol></nav>
+    <div class="container">
+      <header class="article-head prose" style="max-width:820px">
+        <span class="tag tag-cyan">进阶</span>
+        <h1 style="margin-top:14px">Clash 订阅怎么用？导入、分流、规则一次说清</h1>
+        <p class="lede">从订阅链接导入、配置文件结构、规则分流优先级，到常见报错（timeout、unsupported proxy type、规则不生效）的定位方法，一篇讲完 Clash 的正确用法。</p>
+        <div class="post-meta"><span>更新于 2026 年 10 月 28 日</span><span>约 11 分钟</span><span>猫猫云技术团队</span></div>
+      </header>
+    </div>
+
+    <div class="container layout-split">
+      <article class="prose">
+        <img src="../assets/img/blog-clash.png" alt="Clash 订阅怎么用？导入、分流、规则一次说清 封面图" width="1000" height="560" fetchpriority="high" decoding="async">
+        
+<p>Clash 本身只是一个“规则引擎”，它不提供线路。绝大多数“导入后不能用”的问题，出在订阅配置和规则优先级上，而不是软件坏了。下面按实际使用顺序讲。</p>
+
+<h2>一、订阅链接是什么</h2>
+<p>订阅链接本质是一个返回 YAML 或 Base64 配置的 HTTP 地址。客户端定时拉取，解析出 <code>proxies</code>（节点）、<code>proxy-groups</code>（分组）、<code>rules</code>（分流规则）三部分。</p>
+<pre><code>proxies:
+  - name: "HK-01"
+    type: vless
+    server: hk01.example.test
+    port: 443
+    uuid: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+    tls: true
+    servername: hk01.example.test
+    network: ws
+    ws-opts:
+      path: /ray
+
+proxy-groups:
+  - name: "🚀 节点选择"
+    type: select
+    proxies: ["HK-01", "JP-02", "自动选择"]
+
+  - name: "自动选择"
+    type: url-test
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    proxies: ["HK-01", "JP-02"]
+
+rules:
+  - DOMAIN-SUFFIX,google.com,🚀 节点选择
+  - GEOIP,CN,DIRECT
+  - MATCH,🚀 节点选择</code></pre>
+<p>把链接粘进客户端的“订阅”里即可。注意：订阅链接是凭证，任何人拿到都能用你的流量，别截图发群里。</p>
+
+<h2>二、规则优先级：从上往下，第一条命中就停</h2>
+<p>这是 90% 的“规则不生效”的来源。<code>rules</code> 是<strong>顺序匹配</strong>的，一旦命中就结束。所以顺序必须是：</p>
+<ol>
+  <li>内网/本机地址 → <code>DIRECT</code></li>
+  <li>需要直连的国内域名/IP → <code>DIRECT</code></li>
+  <li>明确要走代理的域名 → 代理组</li>
+  <li>兜底 <code>GEOIP,CN,DIRECT</code></li>
+  <li><code>MATCH</code> 放最后</li>
+</ol>
+<p>如果 <code>GEOIP,CN,DIRECT</code> 写在最前面，那么所有解析到国内 IP 的域名都会直连——哪怕它其实需要走代理。</p>
+
+<h2>三、DNS 配置是被低估的重灾区</h2>
+<p>Clash 的 DNS 分两层：<code>nameserver</code>（默认解析）和 <code>fallback</code>（用于判断是否被污染）。常见的错误是 <code>enhanced-mode</code> 用了 <code>fake-ip</code> 却没给 <code>fake-ip-filter</code>，导致局域网设备、投屏、游戏语音全部解析异常。</p>
+<pre><code>dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "localhost.ptlogin2.qq.com"
+    - "+.stun.*.*"
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  fallback:
+    - https://1.1.1.1/dns-query
+    - tls://8.8.8.8:853</code></pre>
+<p>玩游戏时建议把 <code>fake-ip-filter</code> 里加上游戏平台的域名，否则 P2P 联机会拿不到真实 IP。</p>
+
+<h2>四、四类高频报错怎么定位</h2>
+<div class="table-wrap">
+<table>
+  <caption>Clash 常见报错与处理</caption>
+  <thead><tr><th>报错</th><th>通常原因</th><th>处理</th></tr></thead>
+  <tbody>
+    <tr><td>context deadline exceeded</td><td>节点端口不通或本地时间偏差 &gt; 90 秒</td><td>校时；换节点；确认防火墙放行</td></tr>
+    <tr><td>unsupported proxy type</td><td>客户端版本太旧，不识别 hysteria2 等新协议</td><td>升级内核（Meta/mihomo）</td></tr>
+    <tr><td>rules 不生效</td><td>规则顺序错误或命中了更靠前的 GEOIP</td><td>把具体域名规则前移</td></tr>
+    <tr><td>能上网但很慢</td><td>UDP 未开启，或节点被限速</td><td>开 UDP；用 url-test 分组自动选优</td></tr>
+    <tr><td>部分 App 无法联网</td><td>fake-ip 与 App 自带 DNS 冲突</td><td>把该 App 域名加入 fake-ip-filter</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>五、给游戏玩家的三条建议</h2>
+<ul>
+  <li><strong>别用全局模式</strong>：全局会把国内流量也绕出去，反而增加延迟。用规则模式 + <code>GEOIP,CN,DIRECT</code>。</li>
+  <li><strong>UDP 必须开</strong>：绝大多数联机游戏的实时数据走 UDP，只代理 TCP 会出现“能登录、进不去对局”。</li>
+  <li><strong>用 url-test 而不是手动选</strong>：晚高峰线路质量变化很快，300 秒自动测速切换比手动点更稳。</li>
+</ul>
+
+<h2>六、订阅更新与备份</h2>
+<p>建议把配置文件纳入版本管理（去掉 uuid 与密码后再提交），这样换客户端时能快速回滚。订阅更新频率设成 12 小时足够，太频繁反而容易在更新瞬间断流。</p>
+<p>如果你用的是猫猫云的订阅，客户端里已经内置了分流模板和游戏 UDP 规则，<a href="../download/">下载客户端</a> 后一键导入即可，不用手写 YAML。</p>
+
+
+        <div class="ad-slot ad-banner" style="margin:2.6em 0">
+          <span class="ad-label">广告</span>
+          <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <h2>Clash 机场推荐 · 年付 5 折</h2>
+            <p>IEPL 专线 12ms 起，支持全平台客户端，新用户 3 天试用。</p>
+          </a>
+          <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即注册 →</a>
+        </div>
+
+        <h2>相关阅读</h2>
+        <ul>
+          <li><a href="game-latency.html">游戏延迟高怎么办？7 步排查 + 加速前后实测数据</a> —— 从本地网络、DNS、路由器、后台占用到跨网出口，按 7 个步骤定位游戏高延迟与丢包的真实原因…</li>
+          <li><a href="how-to-choose.html">加速器怎么选？5 个维度避开 90% 的坑</a> —— 带宽、线路类型、节点密度、协议与隐私、售后与退款——用 5 个可验证的维度评估一款游戏/网络…</li>
+        </ul>
+      </article>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3>目录与延伸</h3>
+          <ul>
+            <li><a href="game-latency.html">游戏延迟高怎么办？7 步排查 + 加速前后实测数据</a></li>
+            <li><a href="how-to-choose.html">加速器怎么选？5 个维度避开 90% 的坑</a></li>
+            <li><a href="../nodes.html">全部线路节点</a></li>
+            <li><a href="../pricing.html">套餐价格</a></li>
+            <li><a href="../download/">下载客户端</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot" style="padding:16px">
+          <span class="ad-label">广告</span>
+          <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <img src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐" width="900" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="border-radius:10px;margin-bottom:10px" onerror="this.onerror=null;this.src='../assets/img/ad-banner.png';">
+            <b style="display:block;color:#fff;font-size:.92rem">Clash 机场 · 年付 5 折</b>
+            <span style="font-size:.8rem;color:#767d9c">新用户 3 天全线路试用</span>
+          </a>
+        </div>
+        <div class="card">
+          <h3>需要人工帮忙？</h3>
+          <p style="font-size:.88rem">把你的目标服务器和 <code>tracert</code> 结果发给技术支持，工作日 2 小时内回复。</p>
+          <a class="btn btn-ghost btn-sm btn-block" href="../contact.html">联系技术支持</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="container section--tight" aria-label="页脚广告位">
+    <div class="ad-slot ad-banner">
+      <span class="ad-label">广告</span>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <h2>Clash 机场推荐 · IEPL 专线 5 折起</h2>
+        <p>4K 流媒体 / 游戏联机 / 远程办公通用，支持 Windows、macOS、Android、iOS 与路由器。</p>
+      </a>
+      <a class="btn btn-primary btn-sm cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即注册 →</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../assets/img/icon-192.png" alt="猫猫云加速器 Logo" width="34" height="34">
+            <span>猫猫云加速器<span class="brand-sub">MaoMaoYun · Cloud</span></span>
+          </a>
+          <p>猫猫云加速器专注游戏与跨境网络优化，自建 IEPL/IPLC 专线，覆盖 60+ 国家与地区，全平台一键加速。</p>
+          <p class="footer-note">本站为产品展示与使用教程站点，站内广告位由第三方投放，广告内容与本站运营无关。</p>
+        </div>
+        <div class="footer-col">
+          <h2>产品</h2>
+          <ul>
+            <li><a href="../features.html">功能特性</a></li>
+            <li><a href="../nodes.html">线路节点</a></li>
+            <li><a href="../pricing.html">套餐价格</a></li>
+            <li><a href="../download/">下载客户端</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>支持</h2>
+          <ul>
+            <li><a href="../blog/">使用教程</a></li>
+            <li><a href="../faq.html">常见问题</a></li>
+            <li><a href="../contact.html">联系我们</a></li>
+            <li><a href="../sitemap.xml">网站地图</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>关于</h2>
+          <ul>
+            <li><a href="../about.html">关于我们</a></li>
+            <li><a href="../terms.html">服务条款</a></li>
+            <li><a href="../privacy.html">隐私政策</a></li>
+            <li><a href="../ads.txt">ads.txt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 猫猫云加速器 · maomaoyunjiasuqi.com.cn</p>
+        <p>本站不存储用户访问日志 · 未成年人请在监护人指导下使用</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="popup-mask" id="ad-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-desc" hidden>
+    <div class="popup-content" role="document">
+      <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+      <span class="popup-ad-label">广告</span>
+      <div class="popup-stack">
+        <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+          <img class="popup-image" src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐广告 · IEPL 专线低延迟机场"
+               width="900" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+               onerror="this.onerror=null;this.src='../assets/img/ad-banner.png';">
+        </a>
+        <p class="popup-tip" id="popup-desc">IEPL 专线 · 4K 流媒体 · 晚高峰不卡 · 新用户 3 天试用</p>
+        <div class="popup-shop-wrap">
+          <a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="corner-ad" id="corner-ad" aria-label="侧边广告" hidden>
+    <button class="corner-close" type="button" aria-label="关闭侧边广告">×</button>
+    <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="corner-tag">广告</span>
+      <b>Clash 机场 5 折</b>
+      <span>年付直降 · 12ms 专线</span>
+    </a>
+  </aside>
+
+  <script src="../assets/js/ad.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

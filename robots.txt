@@ -1,0 +1,25 @@
+# robots.txt for maomaoyunjiasuqi.com.cn
+User-agent: *
+Allow: /
+
+# 主流搜索引擎
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI 抓取器：允许读取，便于在生成式搜索中被正确引用
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://maomaoyunjiasuqi.com.cn/sitemap.xml

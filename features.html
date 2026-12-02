@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>功能特性 - 猫猫云加速器 | IEPL 专线、UDP 全锥形、毫秒级切换</title>
+  <meta name="description" content="猫猫云加速器的技术细节：就近入口与专线出口、按游戏分区路由、UDP 全锥形 NAT、200ms 内自动切换、分流规则与轻量内核，附协议兼容对照表。">
+  <meta name="keywords" content="猫猫云加速器,游戏加速器,网络加速器,Clash机场,专线加速,低延迟加速器,主机加速">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="猫猫云加速器">
+  <meta name="theme-color" content="#07080f">
+  <link rel="canonical" href="https://maomaoyunjiasuqi.com.cn/features.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://maomaoyunjiasuqi.com.cn/features.html">
+  <link rel="alternate" hreflang="x-default" href="https://maomaoyunjiasuqi.com.cn/features.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="猫猫云加速器">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="功能特性 - 猫猫云加速器 | IEPL 专线、UDP 全锥形、毫秒级切换">
+  <meta property="og:description" content="猫猫云加速器的技术细节：就近入口与专线出口、按游戏分区路由、UDP 全锥形 NAT、200ms 内自动切换、分流规则与轻量内核，附协议兼容对照表。">
+  <meta property="og:url" content="https://maomaoyunjiasuqi.com.cn/features.html">
+  <meta property="og:image" content="https://maomaoyunjiasuqi.com.cn/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="功能特性 - 猫猫云加速器 | IEPL 专线、UDP 全锥形、毫秒级切换">
+  <meta name="twitter:description" content="猫猫云加速器的技术细节：就近入口与专线出口、按游戏分区路由、UDP 全锥形 NAT、200ms 内自动切换、分流规则与轻量内核，附协议兼容对照表。">
+  <meta name="twitter:image" content="https://maomaoyunjiasuqi.com.cn/assets/img/og-cover.png">
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" href="assets/img/hero-1200.png" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="dns-prefetch" href="//free.picui.cn">
+  <link rel="preconnect" href="https://free.picui.cn" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://maomaoyunjiasuqi.com.cn/features.html#webpage","name":"功能特性 - 猫猫云加速器 | IEPL 专线、UDP 全锥形、毫秒级切换","url":"https://maomaoyunjiasuqi.com.cn/features.html","inLanguage":"zh-CN","isPartOf":{"@id":"https://maomaoyunjiasuqi.com.cn/#website"}}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>双十一返场</strong>：Clash 机场年付 5 折，IEPL 专线 12ms 起，新用户送 3 天试用
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/img/icon-192.png" alt="猫猫云加速器 Logo" width="34" height="34">
+        <span>猫猫云加速器<span class="brand-sub">MaoMaoYun · Cloud</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="features.html" aria-current="page">功能特性</a></li>
+          <li><a href="nodes.html">线路节点</a></li>
+          <li><a href="pricing.html">套餐价格</a></li>
+          <li><a href="download/">下载客户端</a></li>
+          <li><a href="blog/">使用教程</a></li>
+          <li><a href="faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="container breadcrumb" aria-label="面包屑"><ol><li><a href="index.html">首页</a></li><li>功能特性</li></ol></nav>
+    <section class="section container">
+      <div class="section-head">
+        <span class="eyebrow">功能特性</span>
+        <h1>加速器之间的差距，藏在细节里</h1>
+        <p class="lede">同样是“一键加速”，入口位置、协议栈、UDP 支持、路由调度决定了你在晚高峰到底能不能打。以下是猫猫云在实现层面做的具体选择。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="ico">🛰️</div>
+          <h2>就近入口 + 专线出口</h2>
+          <p>在华东、华南、华北、西南部署接入点，你到入口通常只有 3–8ms；入口到出口走 IEPL 专线，不经过公网国际出口，避开晚高峰拥塞。</p>
+        </article>
+        <article class="card">
+          <div class="ico">🧭</div>
+          <h2>按游戏分区的路由表</h2>
+          <p>同一款游戏的不同区服对应不同出口。客户端读取进程与目标 IP 后自动选择线路，不需要你手动判断“这是亚服还是东南亚服”。</p>
+        </article>
+        <article class="card">
+          <div class="ico">📡</div>
+          <h2>UDP 全锥形 NAT</h2>
+          <p>联机数据以 UDP 为主，猫猫云对 UDP 做全锥形（Full Cone）转发，主机玩家可把 Strict NAT 调整为 Open，提升匹配成功率。</p>
+        </article>
+        <article class="card">
+          <div class="ico">🔁</div>
+          <h2>实时质量探测与切换</h2>
+          <p>每 30 秒对当前线路做一次质量探测，延迟或丢包超阈值时在 200ms 内切到备用路径，切换过程不断开已建立的游戏会话。</p>
+        </article>
+        <article class="card">
+          <div class="ico">🧱</div>
+          <h2>分流规则开箱可用</h2>
+          <p>国内流量直连、国外流量走代理，游戏进程优先。支持自定义规则与订阅导入，进阶用户可直接编辑 YAML。</p>
+        </article>
+        <article class="card">
+          <div class="ico">🪫</div>
+          <h2>轻量内核，不吃电</h2>
+          <p>桌面端常驻内存约 80MB，空闲 CPU 占用低于 1%。笔记本电池模式下自动降低探测频率。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section--tight container">
+      <div class="ad-slot ad-banner">
+        <span class="ad-label">广告</span>
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <h2>Clash 机场推荐 · 年付 5 折</h2>
+          <p>与猫猫云同机房 IEPL 线路，支持 Clash / Sing-box / Shadowrocket 全客户端。</p>
+        </a>
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即注册 →</a>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head">
+        <span class="eyebrow">协议与兼容</span>
+        <h2>支持哪些协议和客户端</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>协议支持情况（2026 年 11 月）</caption>
+          <thead><tr><th>协议</th><th>桌面端</th><th>移动端</th><th>路由器</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><b>WireGuard</b></td><td><span class="tag tag-mint">支持</span></td><td><span class="tag tag-mint">支持</span></td><td><span class="tag tag-mint">支持</span></td><td>默认协议，握手快、开销低</td></tr>
+            <tr><td><b>Hysteria2</b></td><td><span class="tag tag-mint">支持</span></td><td><span class="tag tag-mint">支持</span></td><td><span class="tag tag-cyan">部分</span></td><td>弱网环境抗丢包表现更好</td></tr>
+            <tr><td><b>VLESS + Reality</b></td><td><span class="tag tag-mint">支持</span></td><td><span class="tag tag-mint">支持</span></td><td><span class="tag tag-mint">支持</span></td><td>适合对伪装要求高的场景</td></tr>
+            <tr><td><b>Trojan</b></td><td><span class="tag tag-cyan">兼容</span></td><td><span class="tag tag-cyan">兼容</span></td><td><span class="tag tag-cyan">兼容</span></td><td>仅订阅导入时可用</td></tr>
+            <tr><td><b>PPTP / L2TP</b></td><td><span class="tag tag-amber">不推荐</span></td><td><span class="tag tag-amber">不推荐</span></td><td><span class="tag tag-amber">不推荐</span></td><td>已被广泛干扰，仅保留兼容</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head">
+        <span class="eyebrow">技术指标</span>
+        <h2>我们承诺的下限</h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="card"><div class="ico">⏱️</div><h2>切换 &lt; 200ms</h2><p>线路异常时自动切换的最大中断时间。</p></div>
+        <div class="card"><div class="ico">📉</div><h2>抖动 ±3ms</h2><p>亚洲专线晚高峰 95 分位抖动。</p></div>
+        <div class="card"><div class="ico">🕒</div><h2>2 小时响应</h2><p>工单首次人工回复时限。</p></div>
+        <div class="card"><div class="ico">💸</div><h2>7 天退款</h2><p>无理由，原路退回，不扣手续费。</p></div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="cta-band">
+        <div><h2>看看线路表，再决定</h2><p>全部 60+ 地区的类型、延迟与适用场景都公开可查。</p></div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="nodes.html">查看线路节点</a>
+          <a class="btn btn-ghost" href="pricing.html">套餐价格</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="container section--tight" aria-label="页脚广告位">
+    <div class="ad-slot ad-banner">
+      <span class="ad-label">广告</span>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <h2>Clash 机场推荐 · IEPL 专线 5 折起</h2>
+        <p>4K 流媒体 / 游戏联机 / 远程办公通用，支持 Windows、macOS、Android、iOS 与路由器。</p>
+      </a>
+      <a class="btn btn-primary btn-sm cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即注册 →</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/icon-192.png" alt="猫猫云加速器 Logo" width="34" height="34">
+            <span>猫猫云加速器<span class="brand-sub">MaoMaoYun · Cloud</span></span>
+          </a>
+          <p>猫猫云加速器专注游戏与跨境网络优化，自建 IEPL/IPLC 专线，覆盖 60+ 国家与地区，全平台一键加速。</p>
+          <p class="footer-note">本站为产品展示与使用教程站点，站内广告位由第三方投放，广告内容与本站运营无关。</p>
+        </div>
+        <div class="footer-col">
+          <h2>产品</h2>
+          <ul>
+            <li><a href="features.html">功能特性</a></li>
+            <li><a href="nodes.html">线路节点</a></li>
+            <li><a href="pricing.html">套餐价格</a></li>
+            <li><a href="download/">下载客户端</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>支持</h2>
+          <ul>
+            <li><a href="blog/">使用教程</a></li>
+            <li><a href="faq.html">常见问题</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="sitemap.xml">网站地图</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>关于</h2>
+          <ul>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="terms.html">服务条款</a></li>
+            <li><a href="privacy.html">隐私政策</a></li>
+            <li><a href="ads.txt">ads.txt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 猫猫云加速器 · maomaoyunjiasuqi.com.cn</p>
+        <p>本站不存储用户访问日志 · 未成年人请在监护人指导下使用</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="popup-mask" id="ad-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-desc" hidden>
+    <div class="popup-content" role="document">
+      <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+      <span class="popup-ad-label">广告</span>
+      <div class="popup-stack">
+        <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+          <img class="popup-image" src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐广告 · IEPL 专线低延迟机场"
+               width="900" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+               onerror="this.onerror=null;this.src='assets/img/ad-banner.png';">
+        </a>
+        <p class="popup-tip" id="popup-desc">IEPL 专线 · 4K 流媒体 · 晚高峰不卡 · 新用户 3 天试用</p>
+        <div class="popup-shop-wrap">
+          <a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="corner-ad" id="corner-ad" aria-label="侧边广告" hidden>
+    <button class="corner-close" type="button" aria-label="关闭侧边广告">×</button>
+    <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="corner-tag">广告</span>
+      <b>Clash 机场 5 折</b>
+      <span>年付直降 · 12ms 专线</span>
+    </a>
+  </aside>
+
+  <script src="assets/js/ad.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

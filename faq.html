@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>常见问题 - 猫猫云加速器 | 平台支持、延迟、退款、NAT 类型</title>
+  <meta name="description" content="猫猫云加速器常见问题：支持平台、3 天试用、延迟范围、晚高峰变慢原因、主机 NAT 类型、流媒体解锁、退款流程与日志政策。">
+  <meta name="keywords" content="猫猫云加速器,游戏加速器,网络加速器,Clash机场,专线加速,低延迟加速器,主机加速">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="猫猫云加速器">
+  <meta name="theme-color" content="#07080f">
+  <link rel="canonical" href="https://maomaoyunjiasuqi.com.cn/faq.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://maomaoyunjiasuqi.com.cn/faq.html">
+  <link rel="alternate" hreflang="x-default" href="https://maomaoyunjiasuqi.com.cn/faq.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="猫猫云加速器">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="常见问题 - 猫猫云加速器 | 平台支持、延迟、退款、NAT 类型">
+  <meta property="og:description" content="猫猫云加速器常见问题：支持平台、3 天试用、延迟范围、晚高峰变慢原因、主机 NAT 类型、流媒体解锁、退款流程与日志政策。">
+  <meta property="og:url" content="https://maomaoyunjiasuqi.com.cn/faq.html">
+  <meta property="og:image" content="https://maomaoyunjiasuqi.com.cn/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="常见问题 - 猫猫云加速器 | 平台支持、延迟、退款、NAT 类型">
+  <meta name="twitter:description" content="猫猫云加速器常见问题：支持平台、3 天试用、延迟范围、晚高峰变慢原因、主机 NAT 类型、流媒体解锁、退款流程与日志政策。">
+  <meta name="twitter:image" content="https://maomaoyunjiasuqi.com.cn/assets/img/og-cover.png">
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" href="assets/img/hero-1200.png" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="dns-prefetch" href="//free.picui.cn">
+  <link rel="preconnect" href="https://free.picui.cn" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        { "@type": "Question", "name": "猫猫云加速器支持哪些平台？", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10/11（x64、ARM64）、macOS 12+（Apple Silicon 与 Intel）、Android 8.0+、iOS/iPadOS 15+、主流 Linux 发行版，以及 OpenWrt 21.02+ 路由器。同一账号最多 5 台设备同时在线，三年付为 8 台。" } },
+        { "@type": "Question", "name": "可以先试用再付费吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。注册后自动发放 3 天全线路试用，不需要绑定支付方式。试用到期后不自动扣费，需要手动购买。" } },
+        { "@type": "Question", "name": "延迟能降到多少？", "acceptedAnswer": { "@type": "Answer", "text": "取决于你的位置与目标服务器。华东电信到家宽环境下，香港 IEPL 约 12ms、日本大阪约 23ms、新加坡约 31ms、美西约 128ms。跨洋线路存在物理延迟下限，任何“美服 30ms”的宣传都不符合物理规律。" } },
+        { "@type": "Question", "name": "为什么晚高峰会变慢？", "acceptedAnswer": { "@type": "Answer", "text": "公网国际出口在 20:00–23:00 拥塞，丢包率上升导致 TCP 反复重传。猫猫云的亚洲方向走 IEPL 专线，不经过公网出口，因此晚高峰抖动仍可控制在 ±3ms 内；欧美方向受海缆容量限制，晚高峰会有 10–20ms 的上升。" } },
+        { "@type": "Question", "name": "支持主机（PS5 / Xbox / Switch）吗？", "acceptedAnswer": { "@type": "Answer", "text": "支持。可以用路由器插件、加速盒，或在 PC 上开启“主机加速”模式并按要求设置网关。目标是把 NAT 类型从 Strict/Moderate 调整为 Open，提升匹配成功率。注意不要用 PC 热点共享，会造成二次 NAT。" } },
+        { "@type": "Question", "name": "能看 Netflix / Disney+ 吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以访问，但流媒体平台会主动识别并限制数据中心 IP，部分内容可能仍提示“该地区不可用”。我们不保证解锁任何特定片库，也不以此作为卖点。" } },
+        { "@type": "Question", "name": "连接后国内网站变慢怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "说明你用了全局模式。请在客户端切换为“规则模式”，确保 GEOIP,CN,DIRECT 生效；如仍异常，检查是否开启了 fake-ip 且未配置 fake-ip-filter。" } },
+        { "@type": "Question", "name": "退款怎么申请？多久到账？", "acceptedAnswer": { "@type": "Answer", "text": "购买 7 天内在用户中心点击“申请退款”，无需说明理由，原路退回。到账时间取决于支付渠道，通常 1–3 个工作日。超过 7 天或因违规被停权的账号不支持退款。" } },
+        { "@type": "Question", "name": "一台设备怎么算？可以多人共用吗？", "acceptedAnswer": { "@type": "Answer", "text": "一个同时保持连接的客户端算一台。手机和电脑切换登录不额外计费，但同时在线占两个名额。账号仅限本人及家庭成员使用，禁止转售或公开共享，否则可能被停权。" } },
+        { "@type": "Question", "name": "你们记录我的访问日志吗？", "acceptedAnswer": { "@type": "Answer", "text": "不记录访问目标域名/IP、不记录 DNS 查询内容、不记录通信内容。仅保留计费所需的连接时长与流量总量，保存 90 天，用于容量规划与异常检测。详见隐私政策。" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>双十一返场</strong>：Clash 机场年付 5 折，IEPL 专线 12ms 起，新用户送 3 天试用
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/img/icon-192.png" alt="猫猫云加速器 Logo" width="34" height="34">
+        <span>猫猫云加速器<span class="brand-sub">MaoMaoYun · Cloud</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="features.html">功能特性</a></li>
+          <li><a href="nodes.html">线路节点</a></li>
+          <li><a href="pricing.html">套餐价格</a></li>
+          <li><a href="download/">下载客户端</a></li>
+          <li><a href="blog/">使用教程</a></li>
+          <li><a href="faq.html" aria-current="page">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="container breadcrumb" aria-label="面包屑"><ol><li><a href="index.html">首页</a></li><li>常见问题</li></ol></nav>
+    <section class="section container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h1>购买前最常被问到的 10 个问题</h1>
+        <p class="lede">如果这里没有你的问题，可以直接发邮件给我们，工作日 2 小时内回复。</p>
+      </div>
+      <div class="faq">
+        <details class="qa">
+          <summary>猫猫云加速器支持哪些平台？</summary>
+          <div class="answer"><p>Windows 10/11（x64、ARM64）、macOS 12+（Apple Silicon 与 Intel）、Android 8.0+、iOS/iPadOS 15+、主流 Linux 发行版，以及 OpenWrt 21.02+ 路由器。同一账号最多 5 台设备同时在线，三年付为 8 台。</p></div>
+        </details>
+        <details class="qa">
+          <summary>可以先试用再付费吗？</summary>
+          <div class="answer"><p>可以。注册后自动发放 3 天全线路试用，不需要绑定支付方式。试用到期后不自动扣费，需要手动购买。</p></div>
+        </details>
+        <details class="qa">
+          <summary>延迟能降到多少？</summary>
+          <div class="answer"><p>取决于你的位置与目标服务器。华东电信到家宽环境下，香港 IEPL 约 12ms、日本大阪约 23ms、新加坡约 31ms、美西约 128ms。跨洋线路存在物理延迟下限，任何“美服 30ms”的宣传都不符合物理规律。</p></div>
+        </details>
+        <details class="qa">
+          <summary>为什么晚高峰会变慢？</summary>
+          <div class="answer"><p>公网国际出口在 20:00–23:00 拥塞，丢包率上升导致 TCP 反复重传。猫猫云的亚洲方向走 IEPL 专线，不经过公网出口，因此晚高峰抖动仍可控制在 ±3ms 内；欧美方向受海缆容量限制，晚高峰会有 10–20ms 的上升。</p></div>
+        </details>
+        <details class="qa">
+          <summary>支持主机（PS5 / Xbox / Switch）吗？</summary>
+          <div class="answer"><p>支持。可以用路由器插件、加速盒，或在 PC 上开启“主机加速”模式并按要求设置网关。目标是把 NAT 类型从 Strict/Moderate 调整为 Open，提升匹配成功率。注意不要用 PC 热点共享，会造成二次 NAT。</p></div>
+        </details>
+        <details class="qa">
+          <summary>能看 Netflix / Disney+ 吗？</summary>
+          <div class="answer"><p>可以访问，但流媒体平台会主动识别并限制数据中心 IP，部分内容可能仍提示“该地区不可用”。我们不保证解锁任何特定片库，也不以此作为卖点。</p></div>
+        </details>
+        <details class="qa">
+          <summary>连接后国内网站变慢怎么办？</summary>
+          <div class="answer"><p>说明你用了全局模式。请在客户端切换为“规则模式”，确保 <code>GEOIP,CN,DIRECT</code> 生效；如仍异常，检查是否开启了 <code>fake-ip</code> 且未配置 <code>fake-ip-filter</code>。</p></div>
+        </details>
+        <details class="qa">
+          <summary>退款怎么申请？多久到账？</summary>
+          <div class="answer"><p>购买 7 天内在用户中心点击“申请退款”，无需说明理由，原路退回。到账时间取决于支付渠道，通常 1–3 个工作日。超过 7 天或因违规被停权的账号不支持退款。</p></div>
+        </details>
+        <details class="qa">
+          <summary>一台设备怎么算？可以多人共用吗？</summary>
+          <div class="answer"><p>一个同时保持连接的客户端算一台。手机和电脑切换登录不额外计费，但同时在线占两个名额。账号仅限本人及家庭成员使用，禁止转售或公开共享，否则可能被停权。</p></div>
+        </details>
+        <details class="qa">
+          <summary>你们记录我的访问日志吗？</summary>
+          <div class="answer"><p>不记录访问目标域名/IP、不记录 DNS 查询内容、不记录通信内容。仅保留计费所需的连接时长与流量总量，保存 90 天，用于容量规划与异常检测。详见隐私政策。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section--tight container">
+      <div class="ad-slot ad-banner">
+        <span class="ad-label">广告</span>
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <h2>看完还有疑问？先试用 3 天</h2>
+          <p>实测比任何说明都直观，注册即发放全线路试用。</p>
+        </a>
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费注册 →</a>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="cta-band">
+        <div><h2>想了解技术细节？</h2><p>协议支持、UDP 转发方式、切换机制都写在功能特性页。</p></div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="features.html">功能特性</a>
+          <a class="btn btn-ghost" href="contact.html">联系支持</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="container section--tight" aria-label="页脚广告位">
+    <div class="ad-slot ad-banner">
+      <span class="ad-label">广告</span>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <h2>Clash 机场推荐 · IEPL 专线 5 折起</h2>
+        <p>4K 流媒体 / 游戏联机 / 远程办公通用，支持 Windows、macOS、Android、iOS 与路由器。</p>
+      </a>
+      <a class="btn btn-primary btn-sm cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即注册 →</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/icon-192.png" alt="猫猫云加速器 Logo" width="34" height="34">
+            <span>猫猫云加速器<span class="brand-sub">MaoMaoYun · Cloud</span></span>
+          </a>
+          <p>猫猫云加速器专注游戏与跨境网络优化，自建 IEPL/IPLC 专线，覆盖 60+ 国家与地区，全平台一键加速。</p>
+          <p class="footer-note">本站为产品展示与使用教程站点，站内广告位由第三方投放，广告内容与本站运营无关。</p>
+        </div>
+        <div class="footer-col">
+          <h2>产品</h2>
+          <ul>
+            <li><a href="features.html">功能特性</a></li>
+            <li><a href="nodes.html">线路节点</a></li>
+            <li><a href="pricing.html">套餐价格</a></li>
+            <li><a href="download/">下载客户端</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>支持</h2>
+          <ul>
+            <li><a href="blog/">使用教程</a></li>
+            <li><a href="faq.html">常见问题</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="sitemap.xml">网站地图</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>关于</h2>
+          <ul>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="terms.html">服务条款</a></li>
+            <li><a href="privacy.html">隐私政策</a></li>
+            <li><a href="ads.txt">ads.txt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 猫猫云加速器 · maomaoyunjiasuqi.com.cn</p>
+        <p>本站不存储用户访问日志 · 未成年人请在监护人指导下使用</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="popup-mask" id="ad-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-desc" hidden>
+    <div class="popup-content" role="document">
+      <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+      <span class="popup-ad-label">广告</span>
+      <div class="popup-stack">
+        <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+          <img class="popup-image" src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐广告 · IEPL 专线低延迟机场"
+               width="900" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+               onerror="this.onerror=null;this.src='assets/img/ad-banner.png';">
+        </a>
+        <p class="popup-tip" id="popup-desc">IEPL 专线 · 4K 流媒体 · 晚高峰不卡 · 新用户 3 天试用</p>
+        <div class="popup-shop-wrap">
+          <a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="corner-ad" id="corner-ad" aria-label="侧边广告" hidden>
+    <button class="corner-close" type="button" aria-label="关闭侧边广告">×</button>
+    <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="corner-tag">广告</span>
+      <b>Clash 机场 5 折</b>
+      <span>年付直降 · 12ms 专线</span>
+    </a>
+  </aside>
+
+  <script src="assets/js/ad.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
